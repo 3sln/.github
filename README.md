@@ -4,7 +4,9 @@ Org-level assets for [**3sln**](https://github.com/3sln) — Stubbs Software Sol
 
 | Path | What it is |
 |---|---|
-| `docs/` | GitHub Pages source for 3sln.com (currently a blank placeholder). |
+| `profile/` | The README on our [GitHub page](https://github.com/3sln). |
+| `FUNDING.yml` | The Sponsor button of every repository without a funding file of its own. |
+| `docs/` | The former 3sln.com, on GitHub Pages. Only the redirect from www.3sln.com still depends on it. |
 | `logo/` | Logo assets. |
 
 ## Logo
@@ -36,9 +38,9 @@ browser. There is no build step and no bundler: what is served is exactly what s
 
 ## Publishing
 
-`docs/` is a single self-contained page — no external requests, nothing to compile. Point
-GitHub Pages at the `docs/` folder, or serve the directory with anything at all.
+`docs/` is a single self-contained page — no external requests, nothing to compile. GitHub
+Pages serves the folder.
 
-`docs/CNAME` claims **3sln.com**, so Pages serves the apex rather than the default
-`3sln.github.io/.github/`. That needs the DNS records to match: `A`/`AAAA` on the apex
-pointing at GitHub's Pages addresses (or `ALIAS`/`ANAME` where the registrar supports it).
+`docs/CNAME` claims **3sln.com**, which makes Pages redirect www.3sln.com there. The site
+itself is a Cloudflare Worker, built from the `3sln.com` repository. Don't point the DNS
+records of `3sln.com` at GitHub: that would take the site down.
